@@ -1,0 +1,14 @@
+<template>
+    <lightning-button 
+        label="Click Me" 
+        onclick={handleClick}>
+    </lightning-button>
+
+    <!-- Image appears only when showImage = true -->
+    <template if:true={showImage}>
+        <img src={imageUrl} class="flash-img"/>
+    </template>
+
+    <!-- Hidden audio element -->
+    <audio src={audioUrl} preload="auto" class="audio-player"></audio>
+</template>
