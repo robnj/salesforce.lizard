@@ -1,0 +1,27 @@
+<template>
+    <lightning-card title="Campaign Accounts Map">
+        <div class="slds-p-around_medium">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-text-color_error">{error}</div>
+            </template>
+
+            <template if:false={isLoading}>
+                <template if:true={markers.length}>
+                    <lightning-map
+                        map-markers={markers}
+                        zoom-level={mapZoomLevel}
+                        onmarkerselect={handleMarkerSelect}
+                        show-footer>
+                    </lightning-map>
+                </template>
+                <template if:false={markers.length}>
+                    <div>No Account locations found for this campaign (or Shipping coordinates are missing).</div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>
